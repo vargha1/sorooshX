@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+/* Dark theme variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #071017; /* page background */
+  --foreground: #E6EEF6; /* primary text */
+  --muted: #9AA6B2; /* secondary text */
+  --panel: #0f1720; /* card / panel background */
+  --card: #0b1318;
+  --border: #1f2a33;
+  --positive: #1ec26b;
+  --negative: #ff6b6b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Override a few Tailwind utility classes to map them to dark equivalents
+   so existing markup using bg-white / bg-zinc-* / text-zinc-* renders dark. */
+.bg-white { background-color: var(--card) !important; }
+.bg-zinc-50 { background-color: var(--panel) !important; }
+.border-zinc-200 { border-color: var(--border) !important; }
+.text-zinc-500 { color: var(--muted) !important; }
+.text-zinc-600 { color: #94a3b8 !important; }
+.text-zinc-400 { color: #7f98a6 !important; }
+.text-zinc-700 { color: #c9d6e3 !important; }
+.bg-foreground { background-color: var(--foreground) !important; }
+.shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.6) !important; }
+.rounded-lg { border-radius: 0.5rem !important; }
+.border { border-color: var(--border) !important; }
+.bg-white\/50 { background-color: rgba(255,255,255,0.04) !important; }
+
+/* Specific component tweaks */
+pre, code, .bg-zinc-50, .bg-white { color: var(--foreground); }
+
+/* Ensure inputs use dark background */
+input, textarea, select {
+  background: transparent;
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
